@@ -29,7 +29,7 @@ img{max-width:100%}
 .icon-btn-cart{background:var(--primary);color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:600;cursor:pointer}
 .badge{background:var(--secondary);color:#fff;font-size:10px;padding:2px 6px;border-radius:50%}
 
-/* Hero (photo d'origine) */
+/* Hero */
 .hero-section{max-width:1280px;width:calc(100% - 40px);margin:20px auto 0;padding:30px 40px;background:linear-gradient(135deg,var(--secondary) 0%,#1E293B 100%);border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:30px;color:var(--white)}
 .hero-content{max-width:600px}
 .hero-tag{background:rgba(0,176,116,.15);color:var(--primary);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;display:inline-block;margin-bottom:12px}
@@ -37,7 +37,7 @@ img{max-width:100%}
 .hero-content p{color:#94A3B8;margin-bottom:20px}
 .hero-image img{width:360px;max-width:100%;border-radius:12px;display:block}
 
-/* Ordonnance (compacte) */
+/* Ordonnance */
 .rx-box{background:var(--white);border:1px dashed var(--primary);border-radius:var(--radius);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .rx-text{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
 .rx-upload{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
@@ -103,7 +103,7 @@ img{max-width:100%}
 .cart-items{flex:1;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:15px}
 .cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;background:var(--bg-body);border-radius:8px}
 .cart-item small{color:var(--text-muted)}
-.cart-footer{padding:20px;border-top:1px solid #E2E8F0;overflow-y:auto}
+.cart-footer{padding:20px;border-top:1px solid #E2E8F0;overflow-y:auto;max-height:68vh}
 .cart-total{display:flex;justify-content:space-between;margin-bottom:15px}
 .payment-options{margin-bottom:15px;background:#F1F5F9;padding:12px;border-radius:8px}
 .pay-label{font-size:12px;font-weight:700;display:block;margin-bottom:8px}
@@ -126,8 +126,7 @@ fieldset:disabled{opacity:.5}
 .form-group input,.form-group select{padding:12px;border:1px solid #CBD5E1;border-radius:8px;font-size:14px;outline:none;width:100%}
 .form-group .btn-outline{align-self:flex-start}
 .verif-badge{display:inline-block;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700;margin-top:10px}
-.verif-badge.pending{background:#FEF3C7;color:#B45309}.verif-badge.certified{background:var(--accent);color:var(--primary)}.verif-badge.unverified{background:#FEF2F2;color:#DC2626}
-.demo-admin{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.demo-admin small{width:100%;color:var(--text-muted)}
+.verif-badge.pending{background:#FEF3C7;color:#B45309}.verif-badge.certified{background:var(--accent);color:var(--primary)}.verif-badge.unverified{background:#FEF2F2;color:#DC2626}.verif-badge.suspended{background:#FEF2F2;color:#DC2626}.verif-badge.progress{background:#E0F2FE;color:#0369A1}
 
 /* Gestion du stock pharmacie */
 .stock-list{display:flex;flex-direction:column;gap:10px}
@@ -150,7 +149,6 @@ fieldset:disabled{opacity:.5}
 .switch input:checked+.slider::before{transform:translateX(18px)}
 
 /* Formulaire d'identification client (panier) */
-.cart-footer{max-height:68vh}
 .ck-form{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .ck-form input{padding:10px;border:1px solid #CBD5E1;border-radius:8px;font-size:14px;width:100%;outline:none}
 .ck-form input:focus{border-color:var(--primary)}
@@ -166,44 +164,7 @@ fieldset:disabled{opacity:.5}
 .order-cust{background:var(--bg-body);border-radius:8px;padding:10px;display:grid;gap:4px}
 .order-items{padding-left:18px;display:grid;gap:3px}
 .order-actions{display:flex;gap:8px;flex-wrap:wrap}
-.verif-badge.progress{background:#E0F2FE;color:#0369A1}
 #ord-count{vertical-align:middle}
-
-footer{background:var(--secondary);padding:20px;margin-top:50px;text-align:center}
-.footer-bottom{font-size:12px;color:#94A3B8}
-
-/* ===== RESPONSIVE ===== */
-@media(max-width:1024px){
-.hero-image img{width:280px}
-.stock-row{grid-template-columns:1.5fr 1fr 1fr 1.2fr auto}
-}
-@media(max-width:768px){
-.nav-container,.dashboard-header,.main-section,.search-section-client{padding-left:15px;padding-right:15px}
-.hero-section{flex-direction:column;text-align:center;padding:25px 20px;width:calc(100% - 30px);gap:18px}
-.hero-content h1{font-size:26px}
-.hero-image img{width:100%;max-width:420px;margin:0 auto}
-.rx-box{flex-direction:column;align-items:stretch}
-.rx-upload{margin-left:0}
-.vendor-section{width:calc(100% - 30px);padding:20px}
-.form-grid{grid-template-columns:1fr}.form-group.full-width{grid-column:span 1}
-.stock-row{grid-template-columns:1fr 1fr;}
-.stock-name{grid-column:span 2}
-.rx-toggle{grid-column:span 1}
-.tracking-card{padding:20px}
-.stepper-container{flex-direction:column;gap:20px;align-items:flex-start;padding-left:10px}
-.stepper-container::before{display:none}
-.step{flex-direction:row;gap:15px}.step-icon{margin-bottom:0}
-.cart-drawer{width:100%}
-}
-@media(max-width:480px){
-.logo{font-size:18px}
-.tab-btn{padding:7px 10px;font-size:12px}
-.dashboard-header h2{font-size:17px}
-.hero-content h1{font-size:22px}
-.product-card{padding:15px}
-.payment-methods-grid{grid-template-columns:1fr}.full-width-pay{grid-column:span 1}
-.btn-block,.hero-content .btn-primary{width:100%;justify-content:center}
-}
 
 /* Pharmacies de garde */
 .garde-box{background:var(--secondary);color:#fff;border-radius:var(--radius);padding:16px 18px}
@@ -224,9 +185,8 @@ footer{background:var(--secondary);padding:20px;margin-top:50px;text-align:cente
 .gps-more{margin-top:10px;font-size:13px}.gps-more summary{cursor:pointer;color:var(--primary);font-weight:600}
 .gps-more input{margin-top:8px;padding:10px;border:1px solid #CBD5E1;border-radius:8px;width:100%;font-size:14px}
 .cust-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-@media(max-width:480px){.cust-grid-2{grid-template-columns:1fr}.gps-box .btn-primary{width:100%;justify-content:center}}
 
-/* ===== Espace équipe : admin, vérificateur, notifications ===== */
+/* Espace équipe : admin, vérificateur, notifications */
 .team-tab{border-color:var(--secondary)}
 .team-tools{align-items:center;gap:8px}
 .bell-btn{position:relative;background:transparent;border:1px solid #CBD5E1;border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--secondary)}
@@ -250,16 +210,62 @@ footer{background:var(--secondary);padding:20px;margin-top:50px;text-align:cente
 .adm-list{display:flex;flex-direction:column;gap:10px}
 .adm-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid #E2E8F0;border-radius:10px;padding:10px 14px;font-size:14px}
 .adm-row small{color:var(--text-muted)}.adm-btns{display:flex;gap:8px;flex-wrap:wrap}
-.verif-badge.suspended{background:#FEF2F2;color:#DC2626}
 .review-note{background:#FEF2F2;color:#DC2626;border-radius:8px;padding:10px 12px;font-size:13px;font-weight:600;margin-top:12px}
-.dossiers{display:flex;flex-direction:column;gap:16px}
-.dossier{border:1px solid #E2E8F0;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.dos-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.dos-head small{color:var(--text-muted);margin-left:auto}
-.dos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;font-size:14px}
-.dos-grid small{display:block;color:var(--text-muted);font-size:11px;text-transform:uppercase}
-.dos-checks{display:flex;flex-direction:column;gap:8px;font-size:14px;background:var(--bg-body);border-radius:8px;padding:12px}
-.dos-checks label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
-.dossier textarea{width:100%;min-height:70px;padding:10px;border:1px solid #CBD5E1;border-radius:8px;font-size:14px;resize:vertical}
-.dos-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Flux de vérification */
+.dossiers{display:flex;flex-direction:column;gap:20px}
+.dossier{border:2px solid #E2E8F0;border-radius:16px;padding:20px;background:var(--white);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px}
+.dos-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #F1F5F9;padding-bottom:12px}
+.dos-head strong{font-size:18px;color:var(--secondary)}
+.dos-head small{color:var(--text-muted);margin-left:auto}
+.dos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:15px;background:var(--bg-body);padding:15px;border-radius:12px}
+.dos-grid div{display:flex;flex-direction:column}
+.dos-grid small{color:var(--text-muted);font-size:11px;text-transform:uppercase;font-weight:700;margin-bottom:4px}
+.dos-grid b{color:var(--secondary);font-size:14px;word-break:break-word}
+.dos-checks{display:flex;flex-direction:column;gap:10px;font-size:14px}
+.dos-checks label{display:flex;align-items:center;gap:10px;cursor:pointer;background:#F8FAFC;padding:10px 14px;border-radius:8px;border:1px solid #E2E8F0;font-weight:600}
+.dos-checks input[type="checkbox"]{width:18px;height:18px;accent-color:var(--primary)}
+.dossier textarea{width:100%;min-height:80px;padding:12px;border:2px solid #CBD5E1;border-radius:10px;font-size:14px;outline:none;resize:vertical;background:var(--white)}
+.dossier textarea:focus{border-color:var(--primary)}
+.dos-actions{display:flex;gap:12px;flex-wrap:wrap;padding-top:10px;border-top:1px solid #F1F5F9}
+.dos-actions .btn-primary{background:#059669}
+.dos-actions .btn-secondary{background:#DC2626;color:#fff}
+
+footer{background:var(--secondary);padding:20px;margin-top:50px;text-align:center}
+.footer-bottom{font-size:12px;color:#94A3B8}
 .footer-bottom a{color:#94A3B8}
-@media(max-width:480px){.dos-actions .btn-primary,.dos-actions .btn-secondary{width:100%;justify-content:center}.dos-head small{margin-left:0}}
+
+/* Responsive */
+@media(max-width:1024px){
+.hero-image img{width:280px}
+.stock-row{grid-template-columns:1.5fr 1fr 1fr 1.2fr auto}
+}
+@media(max-width:768px){
+.nav-container,.dashboard-header,.main-section,.search-section-client{padding-left:15px;padding-right:15px}
+.hero-section{flex-direction:column;text-align:center;padding:25px 20px;width:calc(100% - 30px);gap:18px}
+.hero-content h1{font-size:26px}
+.hero-image img{width:100%;max-width:420px;margin:0 auto}
+.rx-box{flex-direction:column;align-items:stretch}
+.rx-upload{margin-left:0}
+.vendor-section{width:calc(100% - 30px);padding:20px}
+.form-grid{grid-template-columns:1fr}.form-group.full-width{grid-column:span 1}
+.stock-row{grid-template-columns:1fr 1fr}
+.stock-name{grid-column:span 2}
+.rx-toggle{grid-column:span 1}
+.tracking-card{padding:20px}
+.stepper-container{flex-direction:column;gap:20px;align-items:flex-start;padding-left:10px}
+.stepper-container::before{display:none}
+.step{flex-direction:row;gap:15px}.step-icon{margin-bottom:0}
+.cart-drawer{width:100%}
+}
+@media(max-width:480px){
+.logo{font-size:18px}
+.tab-btn{padding:7px 10px;font-size:12px}
+.dashboard-header h2{font-size:17px}
+.hero-content h1{font-size:22px}
+.product-card{padding:15px}
+.payment-methods-grid{grid-template-columns:1fr}.full-width-pay{grid-column:span 1}
+.btn-block,.hero-content .btn-primary{width:100%;justify-content:center}
+.cust-grid-2{grid-template-columns:1fr}.gps-box .btn-primary{width:100%;justify-content:center}
+.dos-actions .btn-primary,.dos-actions .btn-secondary{width:100%;justify-content:center}.dos-head small{margin-left:0}
+}
