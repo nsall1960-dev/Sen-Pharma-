@@ -260,9 +260,9 @@
     </div>
     <form id="inviteForm" class="inline-form">
       <input id="inv-email" type="email" required placeholder="professionnel@sante.sn" autocomplete="off">
-      <button class="btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Envoyer l'invitation</button>
+      <button class="btn-primary" id="inv-submit-btn" type="submit"><i class="fa-solid fa-paper-plane"></i> Envoyer l'invitation</button>
     </form>
-    <p class="hint" id="inv-last"></p>
+    <p class="hint" id="inv-last" style="margin-top:10px"></p>
     <h3 class="sub-h">Invitations en attente</h3>
     <div class="adm-list" id="inv-list"></div>
     <h3 class="sub-h">Vérificateurs de santé actifs</h3>
@@ -683,20 +683,53 @@ $('activateForm').addEventListener('submit',e=>{
  logEvent(`Vérificateur activé : ${em}`);teamLogin('verifier',em,v.name);
 });
 
-$('inviteForm').addEventListener('submit',e=>{
+$('inviteForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!session||session.role!=='admin')return;
  const em=$('inv-email').value.trim().toLowerCase();
  if(VERIFIERS.some(v=>v.email===em))return alert('Cette personne est déjà vérificateur.');
  if(INVITES.some(i=>i.email===em&&i.status==='En attente'&&Date.now()<=i.exp))return alert('Une invitation est déjà en attente pour cette adresse.');
+
+ const btn=$('inv-submit-btn');
+ const prevHtml=btn.innerHTML;
+ btn.disabled=true;
+ btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Envoi...';
+
  const token=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
- INVITES.unshift({id:'i'+Date.now(),email:em,token,status:'En attente',at:new Date(),exp:Date.now()+7*864e5});
- $('inv-last').innerHTML=`Lien d'activation généré pour <b>${esc(em)}</b> : <code>${esc(invLink(token))}</code>`;
- toast(`Invitation créée pour ${em}.`);e.target.reset();logEvent(`Invitation créée pour ${em}`);
+ const link=invLink(token);
+ const invObj={id:'i'+Date.now(),email:em,token,status:'En attente',at:new Date(),exp:Date.now()+7*864e5};
+
+ let mailStatus='';
+ let mailOk=false;
+ try{
+  const res=await fetch('/.netlify/functions/invite',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({email:em,token,inviteLink:link})
+  });
+  const data=await res.json().catch(()=>({}));
+  if(res.ok&&data.ok){
+   mailOk=true;
+   mailStatus=`<span style="color:#008f5d;font-weight:600">E-mail envoyé avec succès à ${esc(em)}</span> (ID : ${esc(data.id||'—')}).`;
+  }else{
+   mailStatus=`<span style="color:#DC2626;font-weight:600">Échec de l'envoi (${res.status}) :</span> ${esc(data.error||'erreur inconnue')}.`;
+  }
+ }catch(err){
+  mailStatus=`<span style="color:#DC2626;font-weight:600">Erreur de connexion à /.netlify/functions/invite :</span> ${esc(err.message)}.`;
+ }
+
+ INVITES.unshift(invObj);
+ $('inv-last').innerHTML=`${mailStatus} Lien d'activation : <code>${esc(link)}</code>`;
+ toast(mailOk?`Invitation envoyée par e-mail à ${em}.`:`Invitation créée pour ${em} (envoi e-mail à vérifier).`);
+ e.target.reset();
+ btn.disabled=false;
+ btn.innerHTML=prevHtml;
+ logEvent(mailOk?`Invitation e-mail envoyée à ${em}`:`Invitation créée (erreur e-mail) pour ${em}`);
+ renderAdmin();
 });
 function copyInvite(id){const i=INVITES.find(x=>x.id===id);if(!i)return;const l=invLink(i.token);
  (navigator.clipboard?navigator.clipboard.writeText(l).then(()=>toast("Lien d'invitation copié."),()=>prompt('Copiez ce lien :',l)):prompt('Copiez ce lien :',l));}
-function cancelInvite(id){const i=INVITES.find(x=>x.id===id);if(i){i.status='Annulée';logEvent(`Invitation annulée : ${i.email}`);}}
-function removeVerifier(em){if(!confirm('Retirer ce vérificateur ?'))return;const k=VERIFIERS.findIndex(v=>v.email===em);if(k>=0){VERIFIERS.splice(k,1);logEvent(`Vérificateur retiré : ${em}`);}}
+function cancelInvite(id){const i=INVITES.find(x=>x.id===id);if(i){i.status='Annulée';logEvent(`Invitation annulée : ${i.email}`);renderAdmin();}}
+function removeVerifier(em){if(!confirm('Retirer ce vérificateur ?'))return;const k=VERIFIERS.findIndex(v=>v.email===em);if(k>=0){VERIFIERS.splice(k,1);logEvent(`Vérificateur retiré : ${em}`);renderAdmin();}}
 function adminAct(id,act){
  const p=PHARMS.find(x=>x.id===id);if(!p||!session||session.role!=='admin')return;
  if(act==='suspend'){if(!confirm(`Suspendre « ${p.name} » ?`))return;p.status='suspended';logEvent(`Pharmacie suspendue : ${p.name}`);}
